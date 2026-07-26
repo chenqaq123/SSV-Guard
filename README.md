@@ -27,16 +27,11 @@ channels of `v = f − r` by magnitude. The retained `(indices, values)` pair is
 the SSV.
 
 **2. Erase.** At every denoising step compute `γ = cos(h[C], v)` on the selected
-channels and intervene only when `γ > τ`. Two composition rules are implemented:
+channels and intervene only when `γ > 0`. Two composition rules are implemented:
 
-* *multiplicative* — scale the conditional branch by `−(γ−τ)·α` and the
-  unconditional branch by `+(γ−τ)·α`; a channel claimed by several concepts is
+* *multiplicative* — scale the conditional branch by `−γ·α` and the
+  unconditional branch by `+γ·α`; a channel claimed by several concepts is
   driven by the most strongly aligned one.
-* *subtractive* — `h[C] ← h[C] − α·γ·v` on the conditional branch, summed over
-  concepts.
-
-Both are implemented in `experiments/scaling/ssv_lib.py` and are order-invariant:
-every `γ` is computed from the unmodified activation of the current step.
 
 ## Layout
 
@@ -86,12 +81,6 @@ done; wait
 python experiments/scaling/extract_ssv.py --config $CFG --mode build
 ```
 
-Channel-overlap statistics need no GPU:
-
-```bash
-python experiments/scaling/analyze_overlap.py --config $CFG
-```
-
 Generate the erasure sweep, then score, plot and archive it:
 
 ```bash
@@ -128,13 +117,3 @@ cd experiments/stability && python -m unittest test_stability_metrics
 
 `configs/smoke_test.json` runs the same pipeline end to end with two subsets and
 two denoising steps.
-
-## Repository hygiene
-
-```bash
-python tools/check_clean.py                        # secrets, absolute paths, artifacts
-python tools/strip_notebook_outputs.py --check .   # notebooks must carry no outputs
-```
-
-Notebooks are committed without outputs. The scripts write everything to
-`$SSV_OUTPUT_DIR`, which is git-ignored, so no result is ever tracked.
