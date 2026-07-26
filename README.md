@@ -57,14 +57,6 @@ export SSV_OUTPUT_DIR=/path/to/outputs          # everything the scripts write
 export SSV_IMAGES_ROOT=/fast/local/disk         # optional image staging, see below
 ```
 
-No absolute path is baked into the code. Scripts read these four variables and
-fall back to `~/.cache/huggingface`, `data/`, `outputs/` and "stage in place".
-Configuration files use `${NAME}` placeholders that are expanded at load time.
-
-Datasets are not redistributed here. The evaluation code expects COCO-2017
-validation captions and images under `$SSV_DATA_DIR/coco2017/`, and the
-prompt CSVs (I2P and the adversarial sets) under `$SSV_DATA_DIR/prompts/`.
-
 ## Running the scaling experiment
 
 Extract one SSV per concept, contrasted against a single shared control object,
