@@ -27,7 +27,7 @@ channels of `v = f − r` by magnitude. The retained `(indices, values)` pair is
 the SSV.
 
 **2. Erase.** At every denoising step compute `γ = cos(h[C], v)` on the selected
-channels and intervene only when `γ > 0`. Two composition rules are implemented:
+channels and intervene only when `γ > 0`. 
 
 * *multiplicative* — scale the conditional branch by `−γ·α` and the
   unconditional branch by `+γ·α`; a channel claimed by several concepts is
