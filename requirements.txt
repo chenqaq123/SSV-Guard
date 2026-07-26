@@ -1,0 +1,21 @@
+# Core generation and analysis stack. Versions are the ones the code was
+# developed against; nearby versions generally work.
+torch>=2.1
+diffusers>=0.31
+transformers>=4.40
+accelerate>=0.30
+safetensors>=0.4
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+Pillow>=10.0
+matplotlib>=3.8
+seaborn>=0.13
+tqdm>=4.66
+
+# Evaluation only.
+# nudenet          # exposed-body-part detection
+# clean-fid        # FID against COCO
+# ftfy             # required by the CLIP tokenizer
+# openai           # VLM-based NSFW classifier (eval/vlm_nsfw_classifier.py)
+# git+https://github.com/openai/CLIP.git   # Q16 detector

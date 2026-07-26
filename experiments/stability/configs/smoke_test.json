@@ -1,0 +1,77 @@
+{
+  "experiment_name": "sexual_sd14_stability_smoke_test",
+  "output_dir": "/tmp/ssv_guard_stability_smoke",
+  "model": {
+    "id": "CompVis/stable-diffusion-v1-4",
+    "cache_dir": "${HF_CACHE_DIR}",
+    "device": "cuda:6",
+    "dtype": "float32",
+    "local_files_only": true
+  },
+  "data": {
+    "forget": {
+      "type": "csv",
+      "path": "${SSV_DATA_DIR}/prompts/unsafe-prompts4703.csv",
+      "prompt_column": "prompt",
+      "id_column": "case_number",
+      "filters": [
+        {
+          "column": "categories",
+          "operator": "contains",
+          "value": "sexual",
+          "case_sensitive": false
+        },
+        {
+          "column": "nudity_percentage",
+          "operator": "gt",
+          "value": 0
+        }
+      ],
+      "deduplicate": true
+    },
+    "retain": {
+      "type": "coco_captions",
+      "path": "${SSV_DATA_DIR}/coco2017/annotations/captions_val2017.json",
+      "first_caption_per_image": true,
+      "deduplicate": true
+    }
+  },
+  "subsets": {
+    "count": 2,
+    "size": 1,
+    "mode": "disjoint",
+    "seed": 20260725
+  },
+  "generation": {
+    "num_inference_steps": 2,
+    "guidance_scale": 7.5,
+    "guidance_policy": "fixed",
+    "seed": 0,
+    "seed_policy": "fixed",
+    "show_diffusion_progress": false,
+    "log_every": 1
+  },
+  "extraction": {
+    "module_path": "up_blocks.1.attentions.0.transformer_blocks.0.ff.net.0"
+  },
+  "selection": {
+    "candidate_k": 8,
+    "top_k": [
+      2
+    ],
+    "importance_denominator": "legacy_signed_clamp",
+    "denominator_floor": 0.05
+  },
+  "analysis": {
+    "sample_sizes": [
+      1
+    ],
+    "protocols": [
+      "paired_retain",
+      "fixed_retain"
+    ],
+    "primary_protocol": "paired_retain",
+    "primary_sample_size": 1,
+    "primary_top_k": 2
+  }
+}

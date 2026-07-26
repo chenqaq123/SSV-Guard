@@ -1,0 +1,30 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Experiment artifacts: everything the scripts produce stays out of the repo.
+outputs/
+staging/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.pt
+*.pth
+*.safetensors
+*.tar
+*.csv
+*.npy
+*.npz
+REPORT.md
+
+# The class list under data/ is the only tracked data file.
+data/*
+!data/imagenet_classes.txt
+
+# Local environment
+.env
+.venv/
+venv/
+.DS_Store
