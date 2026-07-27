@@ -11,11 +11,12 @@ involved.
 The same two-stage recipe is applied to four backbones:
 
 | Directory | Backbone |
-|---|---|---|
+|---|---|
 | `sd1x/` | Stable Diffusion v1.4 (UNet) | 
 | `sdxl/` | SDXL (UNet) | 
 | `sd3/` | Stable Diffusion 3 medium (MM-DiT) | 
 | `flux/` | FLUX.1-dev (MM-DiT, guidance-distilled) | 
+
 
 ## Method in two steps
 
