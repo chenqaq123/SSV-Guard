@@ -10,12 +10,12 @@ involved.
 
 The same two-stage recipe is applied to four backbones:
 
-| Directory | Backbone | Hooked module |
+| Directory | Backbone |
 |---|---|---|
-| `sd1x/` | Stable Diffusion v1.4 (UNet) | `unet.{mid_block,up_blocks.1}.attentions.*.transformer_blocks.0.ff.net.0` |
-| `sdxl/` | SDXL (UNet) | corresponding UNet FFN activations |
-| `sd3/` | Stable Diffusion 3 medium (MM-DiT) | `transformer.transformer_blocks[i].{ff,ff_context}.net[0]` |
-| `flux/` | FLUX.1-dev (MM-DiT, guidance-distilled) | `transformer.transformer_blocks[i].{ff,ff_context}.net[0]` |
+| `sd1x/` | Stable Diffusion v1.4 (UNet) | 
+| `sdxl/` | SDXL (UNet) | 
+| `sd3/` | Stable Diffusion 3 medium (MM-DiT) | 
+| `flux/` | FLUX.1-dev (MM-DiT, guidance-distilled) | 
 
 ## Method in two steps
 
