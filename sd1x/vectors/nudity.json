@@ -1,0 +1,25 @@
+{
+  "method": "provided",
+  "backbone": "sd14",
+  "vectors": [
+    {
+      "layer": "up_blocks.1.attentions.0.transformer_blocks.0.ff.net.0",
+      "indices": [
+        5035,
+        1761,
+        4499,
+        185,
+        4920
+      ],
+      "values": [
+        1.0318,
+        -0.8551,
+        -0.829,
+        0.726,
+        -0.4764
+      ]
+    }
+  ],
+  "concept": "nudity",
+  "alpha": 2
+}
